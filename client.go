@@ -230,7 +230,10 @@ func (mc *ModbusClient) Open() (err error) {
 
 	case modbusRTUOverTCP:
 		// connect to the remote host
-		sock, err = net.DialTimeout("tcp", mc.conf.URL, 5 * time.Second)
+		sock, err = (&net.Dialer{
+			Timeout:   5 * time.Second,
+			KeepAlive: 30 * time.Second,
+		}).Dial("tcp", mc.conf.URL)
 		if err != nil {
 			return
 		}
@@ -259,7 +262,10 @@ func (mc *ModbusClient) Open() (err error) {
 
 	case modbusTCP:
 		// connect to the remote host
-		sock, err = net.DialTimeout("tcp", mc.conf.URL, 5 * time.Second)
+		sock, err = (&net.Dialer{
+			Timeout:   5 * time.Second,
+			KeepAlive: 30 * time.Second,
+		}).Dial("tcp", mc.conf.URL)
 		if err != nil {
 			return
 		}
